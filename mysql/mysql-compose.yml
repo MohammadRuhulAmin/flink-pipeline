@@ -1,0 +1,25 @@
+version: "1.0.0"
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-cdc
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cdc_db
+      MYSQL_USER: debezium
+      MYSQL_PASSWORD: dbz
+
+    command:
+      [
+        "--server-id=223344",
+        "--log-bin=mysql-bin",
+        "--binlog-format=ROW",
+        "--binlog-row-image=FULL",
+        "--expire-logs-days=10"
+      ]
+
+    volumes:
+      - ./mysql_data:/var/lib/mysql
